@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Search</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,image_search,search" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <nav>
+            <a class="home-link" href="index.html">
+                <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Home">
+            </a>
+        </nav>
+    </div>
+    <h1>Google</h1>
+    <div class="search-wrapper">
+        <form id="image-search" action="https://www.google.com/searchbyimage/upload" method="POST" enctype="multipart/form-data">
+            <label for="file-upload" class="custom-file-upload">
+                <span class="material-symbols-outlined">add</span>    
+            </label>
+            <input type="text" name="q">
+            <input id="file-upload" type="file"  name="encoded_image" style="display: none;" accept="image/" required>
+            <button type="submit">
+                <span class="material-symbols-outlined">search</span>
+            </button type="submit">
+        </form>
+        <!-- bonus dropdown preview container for image -->
+        <div id="preview-dropdown" class="dropdown-content">
+            <img id="image-preview" src="" alt="">
+        </div>
+    </div>
+</body>
+<!-- bonus for image preview -->
+<script>
+    const fileInput = document.getElementById('file-upload');
+    const previewDropdown = document.getElementById('preview-dropdown');
+    const previewImage = document.getElementById('image-preview');
+
+    fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewDropdown.style.display = 'block'; // Show the "dropdown"
+                document.getElementById('image-search').classList.add('has-preview'); 
+
+            }
+            
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+</html>

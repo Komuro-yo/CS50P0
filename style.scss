@@ -1,0 +1,222 @@
+// M3 Design Tokens
+$m3-color-primary: #1a73e8;
+$m3-color-surface: #f8f9fa;
+$m3-color-on-surface: #1f1f1f;
+$m3-color-outline: #747775;
+
+// M3 Rounding (Shape Scale)
+$m3-radius-small: 8px;
+$m3-radius-medium: 12px;
+$m3-radius-large: 28px; // For the main container
+
+$bottom-gap: 20px; 
+
+%search-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    color: $m3-color-surface;
+    background-color: $m3-color-outline;
+    border-radius: $m3-radius-large;
+    width: auto;
+    padding: 0.5rem;
+    margin-left: 3rem;
+    margin-right: 3rem;
+
+    input[type="text"] {
+        flex: 1;
+        padding: 0.5rem 1rem;
+        border: transparent;
+        font-size: 1.2rem;
+        background-color: transparent;
+        caret-color: $m3-color-surface;
+    }
+    
+    input[type="text"]:focus {
+        outline: none;
+    }
+
+    button{
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+}
+
+body{
+    background-color: $m3-color-on-surface;
+    background-size: cover;
+}
+
+h1 {
+    font-family: Arial,sans-serif;
+    // font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 5rem;
+    margin-top: 7rem;
+    text-align: center;
+    color: $m3-color-surface
+}
+
+h3 {
+    font-family:monospace;
+    // font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+    color: red;
+}
+
+hr {
+    width: 100%;
+    border: none;
+    justify-self: center;
+    border-top: 1px solid $m3-color-outline;
+    margin: 1rem 0;
+}
+
+span{
+    color: $m3-color-surface;
+    text-decoration: none;
+}
+
+#search-form {
+    @extend %search-bar;
+}
+
+#image-search {
+    @extend %search-bar;
+    z-index: 2;
+    position: relative;
+
+    &.has-preview {
+        border-bottom-left-radius: 0;
+    }
+
+}
+
+#ad-search {
+
+    div {
+        display: flex;
+        justify-self: center;
+        flex-direction: column;
+        align-items: left;
+        width: 90%;
+        color: $m3-color-surface;
+        font-family: sans-serif;
+
+        input, select {
+            padding: 0.5rem 1rem;
+            border: 1px solid $m3-color-on-surface;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            border-radius: $m3-radius-small;
+            font-size: 1.2rem;
+            background-color: $m3-color-outline;
+            caret-color: $m3-color-surface;
+            margin-top: 0.5rem;
+            color: $m3-color-on-surface;
+        }
+
+        input::placeholder, select, option {
+            color: $m3-color-surface;
+            opacity: 0.7;
+        }  
+    };
+}
+
+
+#ASB {
+    display: flex;
+    justify-content: right;
+
+    button {
+        width: auto;
+        padding: 0.5rem 0.8rem;
+        background-color: $m3-color-primary;
+        border-color: transparent;
+        border-radius: 0.2rem;
+        color: $m3-color-on-surface;
+        font-family: sans-serif;
+        margin-top: 1rem;
+        margin-left: auto;
+    }
+}
+
+.home-link {
+    display: flex;
+    margin-top: 0px;
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+    justify-content: flex-end;
+
+    img{
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+    }
+}
+
+.home-link:hover {
+    padding-bottom: 0.5rem;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 2.5rem;
+        width:fit-content;
+        height: 30rem;
+        left: 3rem;
+        background-color: $m3-color-outline;
+        border-radius: $m3-radius-large;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1;
+        border-color: transparent;
+        overflow: hidden;
+        padding: 1rem;
+        max-height: calc(50vh - 150px - #{$bottom-gap});
+
+        &.active {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        img {
+            width: auto;
+            height: 100%;
+            object-fit: cont;
+            border-radius: $m3-radius-medium;
+            flex-grow: 1;
+
+        }
+        
+    }
+
+}
+
+.sub-but{
+    display: flex;
+    justify-content: center;
+}
+
+.submit-button {
+    background-color: darkslategray;
+    border-color: transparent;
+    border-radius: $m3-radius-medium;
+    color: $m3-color-surface;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;  
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    margin-top: 2rem;
+}
